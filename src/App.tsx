@@ -6,18 +6,11 @@ import { ListingsPage } from './pages/ListingsPage';
 import { PropertyDetailPage } from './pages/PropertyDetailPage';
 import { FavoritesPage } from './pages/FavoritesPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { WalletProvider } from './contexts/WalletContext';
 
 const AppContent: React.FC = () => {
-  const [walletConnected, setWalletConnected] = useState(false);
   const [favorites, setFavorites] = useState(['1', '4']);
   const navigate = useNavigate();
-
-  const handleConnectWallet = () => {
-    // Mock wallet connection with animation
-    setTimeout(() => {
-      setWalletConnected(!walletConnected);
-    }, 1000);
-  };
 
   const handleToggleFavorite = (propertyId: string) => {
     setFavorites(prev => 
@@ -33,10 +26,7 @@ const AppContent: React.FC = () => {
 
   return (
     <>
-      <Navbar 
-        onConnectWallet={handleConnectWallet}
-        walletConnected={walletConnected}
-      />
+      <Navbar />
       
       <Routes>
         <Route 
@@ -73,12 +63,7 @@ const AppContent: React.FC = () => {
         />
         <Route 
           path="/dashboard" 
-          element={
-            <DashboardPage 
-              walletConnected={walletConnected}
-              onConnectWallet={handleConnectWallet}
-            />
-          } 
+          element={<DashboardPage />} 
         />
       </Routes>
     </>
@@ -87,9 +72,11 @@ const AppContent: React.FC = () => {
 
 function App() {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <WalletProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </WalletProvider>
   );
 }
 
